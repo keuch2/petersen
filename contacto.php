@@ -16,7 +16,7 @@ Security::setSecurityHeaders();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo @filemtime(__DIR__ . '/assets/css/styles.css'); ?>">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 </head>
 <body>
@@ -173,8 +173,8 @@ Security::setSecurityHeaders();
 <?php include 'includes/footer.php'; ?>
 
 <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/contact-form.js"></script>
-<script src="assets/js/job-application.js"></script>
+<script src="assets/js/main.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/main.js'); ?>"></script>
+<script src="assets/js/contact-form.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/contact-form.js'); ?>"></script>
+<script src="assets/js/job-application.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/job-application.js'); ?>"></script>
 </body>
 </html>

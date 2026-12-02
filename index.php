@@ -27,7 +27,7 @@ $recentPosts = array_slice($recentPosts, 0, 3); // Solo los 3 más recientes
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Styles -->
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo @filemtime(__DIR__ . '/assets/css/styles.css'); ?>">
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -393,6 +393,6 @@ $recentPosts = array_slice($recentPosts, 0, 3); // Solo los 3 más recientes
     </script>
 <?php include 'includes/footer.php'; ?>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/main.js'); ?>"></script>
 </body>
 </html>

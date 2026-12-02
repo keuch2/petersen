@@ -16,7 +16,7 @@ Security::setSecurityHeaders();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo @filemtime(__DIR__ . '/assets/css/styles.css'); ?>">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 </head>
 <body>
@@ -171,7 +171,7 @@ Security::setSecurityHeaders();
     </section>
 <?php include 'includes/footer.php'; ?>
 
-<script src="assets/js/main.js"></script>
-<script src="assets/js/forms.js"></script>
+<script src="assets/js/main.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/main.js'); ?>"></script>
+<script src="assets/js/forms.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/forms.js'); ?>"></script>
 </body>
 </html>
