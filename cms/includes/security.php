@@ -204,7 +204,8 @@ class Security {
                "style-src 'self' 'unsafe-inline' cdn.quilljs.com fonts.googleapis.com unpkg.com; " .
                "font-src 'self' fonts.gstatic.com; " .
                "img-src 'self' data: https://*.tile.openstreetmap.org https://raw.githubusercontent.com https://cdnjs.cloudflare.com https://img.youtube.com https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com; " .
-               "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; " .
+               // GTM y el Pixel de Meta cargan iframes ocultos de facebook.com / googletagmanager
+               "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://*.googletagmanager.com; " .
                "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net;";
         header("Content-Security-Policy: $csp");
     }
