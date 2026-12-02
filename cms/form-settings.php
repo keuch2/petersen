@@ -47,7 +47,7 @@ include 'includes/header.php';
         <div class="col-12">
             <div class="page-header">
                 <h1>
-                    <i class="fas fa-envelope"></i>
+                    <?php echo cms_icon('envelope'); ?>
                     Configuración de Formularios
                 </h1>
                 <p class="text-muted">Configure los destinatarios de emails y números de WhatsApp para cada formulario del sitio</p>
@@ -55,7 +55,7 @@ include 'includes/header.php';
 
             <?php if ($message): ?>
                 <div class="alert alert-<?php echo $messageType === 'success' ? 'success' : 'danger'; ?> alert-dismissible fade show" role="alert">
-                    <i class="fas fa-<?php echo $messageType === 'success' ? 'check-circle' : 'exclamation-triangle'; ?>"></i>
+                    <?php echo cms_icon($messageType === 'success' ? 'check-circle' : 'exclamation-triangle'); ?>
                     <?php echo htmlspecialchars($message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
@@ -67,15 +67,13 @@ include 'includes/header.php';
                         <div class="card form-settings-card">
                             <div class="card-header">
                                 <h5 class="card-title mb-0">
-                                    <i class="fas fa-<?php 
-                                        echo match($form['form_type']) {
+                                    <?php echo cms_icon(match($form['form_type']) {
                                             'contacto' => 'comments',
                                             'trabajo' => 'briefcase',
                                             'cotizacion' => 'file-invoice',
                                             'catalogo' => 'book',
                                             default => 'envelope'
-                                        };
-                                    ?>"></i>
+                                        }); ?>
                                     <?php echo htmlspecialchars($form['form_name']); ?>
                                 </h5>
                                 <small class="text-muted">Tipo: <?php echo htmlspecialchars($form['form_type']); ?></small>
@@ -87,7 +85,7 @@ include 'includes/header.php';
                                     
                                     <div class="mb-3">
                                         <label for="emails_<?php echo $form['id']; ?>" class="form-label">
-                                            <i class="fas fa-envelope"></i>
+                                            <?php echo cms_icon('envelope'); ?>
                                             Emails Destinatarios *
                                         </label>
                                         <input 
@@ -106,7 +104,7 @@ include 'includes/header.php';
                                     
                                     <div class="mb-3">
                                         <label for="whatsapp_<?php echo $form['id']; ?>" class="form-label">
-                                            <i class="fab fa-whatsapp"></i>
+                                            <?php echo cms_icon('whatsapp'); ?>
                                             Número de WhatsApp
                                         </label>
                                         <input 
@@ -125,7 +123,7 @@ include 'includes/header.php';
                                                 <a href="https://wa.me/<?php echo htmlspecialchars($form['whatsapp']); ?>" 
                                                    target="_blank" 
                                                    class="btn btn-sm btn-success">
-                                                    <i class="fab fa-whatsapp"></i>
+                                                    <?php echo cms_icon('whatsapp'); ?>
                                                     Probar WhatsApp
                                                 </a>
                                             </div>
@@ -134,11 +132,11 @@ include 'includes/header.php';
                                     
                                     <div class="d-flex justify-content-between align-items-center">
                                         <small class="text-muted">
-                                            <i class="fas fa-clock"></i>
+                                            <?php echo cms_icon('clock'); ?>
                                             Actualizado: <?php echo date('d/m/Y H:i', strtotime($form['updated_at'])); ?>
                                         </small>
                                         <button type="submit" name="update_settings" class="btn btn-primary">
-                                            <i class="fas fa-save"></i>
+                                            <?php echo cms_icon('save'); ?>
                                             Guardar Cambios
                                         </button>
                                     </div>
@@ -153,14 +151,14 @@ include 'includes/header.php';
             <div class="card mt-4">
                 <div class="card-header bg-info text-white">
                     <h5 class="card-title mb-0">
-                        <i class="fas fa-info-circle"></i>
+                        <?php echo cms_icon('info-circle'); ?>
                         Información
                     </h5>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6">
-                            <h6><i class="fas fa-envelope"></i> Emails</h6>
+                            <h6><?php echo cms_icon('envelope'); ?> Emails</h6>
                             <ul class="small">
                                 <li>Puede ingresar <strong>múltiples emails</strong> separados por coma</li>
                                 <li>Todos los emails recibirán las notificaciones</li>
@@ -169,7 +167,7 @@ include 'includes/header.php';
                             </ul>
                         </div>
                         <div class="col-md-6">
-                            <h6><i class="fab fa-whatsapp"></i> WhatsApp</h6>
+                            <h6><?php echo cms_icon('whatsapp'); ?> WhatsApp</h6>
                             <ul class="small">
                                 <li>Formato: <code>595986357950</code> (código país + número)</li>
                                 <li><strong>Sin espacios, guiones ni el símbolo +</strong></li>
@@ -181,7 +179,7 @@ include 'includes/header.php';
                     
                     <hr>
                     
-                    <h6><i class="fas fa-code"></i> Uso en el Código</h6>
+                    <h6><?php echo cms_icon('code'); ?> Uso en el Código</h6>
                     <div class="bg-light p-3 rounded">
                         <code class="small">
                             // Obtener emails de un formulario<br>

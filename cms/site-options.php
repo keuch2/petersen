@@ -217,7 +217,7 @@ require_once 'includes/header.php';
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Guardar Configuración
+                        <?php echo cms_icon('save'); ?> Guardar Configuración
                     </button>
                     <a href="index.php" class="btn btn-secondary">Cancelar</a>
                 </div>
@@ -278,7 +278,7 @@ require_once 'includes/header.php';
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Guardar Configuración de WhatsApp
+                        <?php echo cms_icon('save'); ?> Guardar Configuración de WhatsApp
                     </button>
                 </div>
             </form>
@@ -330,7 +330,7 @@ require_once 'includes/header.php';
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Guardar Redes Sociales
+                        <?php echo cms_icon('save'); ?> Guardar Redes Sociales
                     </button>
                 </div>
             </form>

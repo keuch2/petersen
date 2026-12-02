@@ -122,7 +122,7 @@ require_once 'includes/header.php';
     <div class="stats-grid">
         <div class="stat-card">
             <div class="stat-icon" style="background: #e3f2fd;">
-                <i class="fas fa-users" style="color: #2196f3;"></i>
+                <?php echo cms_icon('users', '#2196f3', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value"><?php echo $stats['total'] ?: 0; ?></div>
@@ -132,7 +132,7 @@ require_once 'includes/header.php';
 
         <div class="stat-card">
             <div class="stat-icon" style="background: #e8f5e9;">
-                <i class="fas fa-envelope" style="color: #4caf50;"></i>
+                <?php echo cms_icon('envelope', '#4caf50', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value"><?php echo $stats['con_email'] ?: 0; ?></div>
@@ -142,7 +142,7 @@ require_once 'includes/header.php';
 
         <div class="stat-card">
             <div class="stat-icon" style="background: #fff3e0;">
-                <i class="fas fa-map-marker-alt" style="color: #ff9800;"></i>
+                <?php echo cms_icon('map-marker', '#ff9800', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value"><?php echo $stats['ciudades'] ?: 0; ?></div>
@@ -152,7 +152,7 @@ require_once 'includes/header.php';
 
         <div class="stat-card">
             <div class="stat-icon" style="background: #fce4ec;">
-                <i class="fas fa-clock" style="color: #e91e63;"></i>
+                <?php echo cms_icon('clock', '#e91e63', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value">
@@ -298,7 +298,7 @@ require_once 'includes/header.php';
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save"></i> Guardar Configuración
+                        <?php echo cms_icon('save'); ?> Guardar Configuración
                     </button>
                     <a href="../laferia" target="_blank" class="btn btn-secondary">Ver landing</a>
                 </div>
@@ -312,7 +312,7 @@ require_once 'includes/header.php';
             <div class="header-actions">
                 <?php if (!empty($leads)): ?>
                     <a href="?action=export" class="btn btn-success">
-                        <i class="fas fa-file-csv"></i> Exportar CSV
+                        <?php echo cms_icon('file-csv'); ?> Exportar CSV
                     </a>
                 <?php endif; ?>
             </div>
@@ -320,7 +320,7 @@ require_once 'includes/header.php';
         <div class="card-body">
             <?php if (empty($leads)): ?>
                 <div class="empty-state">
-                    <i class="fas fa-users"></i>
+                    <?php echo cms_icon('users'); ?>
                     <p>Todavía no hay registros</p>
                 </div>
             <?php else: ?>
@@ -365,7 +365,7 @@ require_once 'includes/header.php';
                                             <input type="hidden" name="form_action" value="delete_lead">
                                             <input type="hidden" name="lead_id" value="<?php echo $lead['id']; ?>">
                                             <button type="submit" class="btn btn-sm btn-danger">
-                                                <i class="fas fa-trash"></i>
+                                                <?php echo cms_icon('trash'); ?> Eliminar
                                             </button>
                                         </form>
                                     </td>

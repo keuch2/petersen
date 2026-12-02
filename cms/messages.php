@@ -78,7 +78,7 @@ require_once 'includes/header.php';
     <div class="stats-grid">
         <div class="stat-card">
             <div class="stat-icon" style="background: #e3f2fd;">
-                <i class="fas fa-envelope" style="color: #2196f3;"></i>
+                <?php echo cms_icon('envelope', '#2196f3', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value"><?php echo $stats['total']; ?></div>
@@ -88,7 +88,7 @@ require_once 'includes/header.php';
         
         <div class="stat-card">
             <div class="stat-icon" style="background: #fff3e0;">
-                <i class="fas fa-envelope-open" style="color: #ff9800;"></i>
+                <?php echo cms_icon('envelope-open', '#ff9800', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value"><?php echo $stats['unread']; ?></div>
@@ -98,7 +98,7 @@ require_once 'includes/header.php';
         
         <div class="stat-card">
             <div class="stat-icon" style="background: #e8f5e9;">
-                <i class="fas fa-check-circle" style="color: #4caf50;"></i>
+                <?php echo cms_icon('check-circle', '#4caf50', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value"><?php echo $stats['read']; ?></div>
@@ -108,7 +108,7 @@ require_once 'includes/header.php';
         
         <div class="stat-card">
             <div class="stat-icon" style="background: #f3e5f5;">
-                <i class="fas fa-reply" style="color: #9c27b0;"></i>
+                <?php echo cms_icon('reply', '#9c27b0', 28); ?>
             </div>
             <div class="stat-content">
                 <div class="stat-value"><?php echo $stats['replied']; ?></div>
@@ -137,7 +137,7 @@ require_once 'includes/header.php';
         <div class="card-body">
             <?php if (empty($messages)): ?>
                 <div class="empty-state">
-                    <i class="fas fa-inbox"></i>
+                    <?php echo cms_icon('inbox'); ?>
                     <p>No hay mensajes para mostrar</p>
                 </div>
             <?php else: ?>
@@ -209,8 +209,8 @@ require_once 'includes/header.php';
                                     </td>
                                     <td>
                                         <div class="action-buttons">
-                                            <button type="button" class="btn btn-sm btn-info" onclick="viewMessage(<?php echo $msg['id']; ?>)" title="Ver detalles">
-                                                <i class="fas fa-eye"></i>
+                                            <button type="button" class="btn btn-sm btn-secondary" onclick="viewMessage(<?php echo $msg['id']; ?>)" title="Ver detalles">
+                                                <?php echo cms_icon('eye'); ?> Ver
                                             </button>
                                             
                                             <?php if ($msg['status'] === 'unread'): ?>
@@ -219,7 +219,7 @@ require_once 'includes/header.php';
                                                     <input type="hidden" name="action" value="mark_read">
                                                     <input type="hidden" name="message_id" value="<?php echo $msg['id']; ?>">
                                                     <button type="submit" class="btn btn-sm btn-success" title="Marcar como leído">
-                                                        <i class="fas fa-check"></i>
+                                                        <?php echo cms_icon('check'); ?> Leído
                                                     </button>
                                                 </form>
                                             <?php endif; ?>
@@ -230,7 +230,7 @@ require_once 'includes/header.php';
                                                     <input type="hidden" name="action" value="mark_replied">
                                                     <input type="hidden" name="message_id" value="<?php echo $msg['id']; ?>">
                                                     <button type="submit" class="btn btn-sm btn-primary" title="Marcar como respondido">
-                                                        <i class="fas fa-reply"></i>
+                                                        <?php echo cms_icon('reply'); ?> Respondido
                                                     </button>
                                                 </form>
                                             <?php endif; ?>
@@ -240,7 +240,7 @@ require_once 'includes/header.php';
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="message_id" value="<?php echo $msg['id']; ?>">
                                                 <button type="submit" class="btn btn-sm btn-danger" title="Eliminar">
-                                                    <i class="fas fa-trash"></i>
+                                                    <?php echo cms_icon('trash'); ?> Eliminar
                                                 </button>
                                             </form>
                                         </div>
