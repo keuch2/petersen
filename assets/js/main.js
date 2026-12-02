@@ -67,7 +67,11 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            // href="#" (p. ej. tarjetas de catálogos) no es un selector válido
+            if (href === '#') return;
+            let target = null;
+            try { target = document.querySelector(href); } catch (err) { /* selector inválido */ }
             if (target) {
                 target.scrollIntoView({
                     behavior: 'smooth',
@@ -551,25 +555,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    if (catalogLeadForm) {
-        catalogLeadForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            // Placeholder: integración futura con CMS.
-            // Aquí luego se enviarán los datos a un endpoint / CRM y se devolverá el PDF real.
-            const payload = {
-                catalog_id: catalogIdInput ? catalogIdInput.value : '',
-                catalog_pdf: catalogPdfInput ? catalogPdfInput.value : '',
-                name: document.getElementById('catalogName')?.value || '',
-                phone: document.getElementById('catalogPhone')?.value || '',
-                email: document.getElementById('catalogEmail')?.value || ''
-            };
-
-            console.log('[Recursos] Download requested (placeholder):', payload);
-            closeCatalogModal();
-            catalogLeadForm.reset();
-        });
-    }
+    // El envío de catalogLeadForm lo maneja assets/js/forms.js (guarda el lead
+    // en el CMS y descarga el PDF). No agregar aquí otro listener de submit:
+    // uno anterior hacía reset() del formulario antes de que forms.js leyera
+    // los datos, y el servidor recibía los campos vacíos.
 
     // ============================================
     // DROPDOWN MENU (for Rubros)

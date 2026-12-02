@@ -32,3 +32,9 @@ Options -Indexes
 
 # Límites
 LimitRequestBody 52428800
+
+# Subidas de PDFs de catálogos (el php.ini del servidor trae 2M/8M)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 40M
+    php_value post_max_size 48M
+</IfModule>

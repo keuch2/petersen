@@ -81,7 +81,10 @@ try {
     }
     
     // Generar URL de descarga
-    $downloadUrl = str_replace(__DIR__ . '/../', '', $catalog['pdf_path']);
+    // pdf_path es una ruta absoluta del servidor (cms/../assets/catalogs/x.pdf);
+    // los PDFs siempre se guardan en assets/catalogs/, así que se arma la URL
+    // pública con el nombre del archivo.
+    $downloadUrl = 'assets/catalogs/' . rawurlencode(basename($catalog['pdf_path']));
     
     // Respuesta exitosa
     echo json_encode([

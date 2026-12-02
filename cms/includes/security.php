@@ -198,12 +198,14 @@ class Security {
             header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
         }
         $csp = "default-src 'self'; " .
-               "script-src 'self' 'unsafe-inline' cdn.quilljs.com unpkg.com; " .
+               // Google Analytics (gtag) y Meta Pixel: sin estos dominios la CSP
+               // bloquea ambos scripts en todo el sitio público.
+               "script-src 'self' 'unsafe-inline' cdn.quilljs.com unpkg.com https://www.googletagmanager.com https://connect.facebook.net; " .
                "style-src 'self' 'unsafe-inline' cdn.quilljs.com fonts.googleapis.com unpkg.com; " .
                "font-src 'self' fonts.gstatic.com; " .
-               "img-src 'self' data: https://*.tile.openstreetmap.org https://raw.githubusercontent.com https://cdnjs.cloudflare.com https://img.youtube.com; " .
+               "img-src 'self' data: https://*.tile.openstreetmap.org https://raw.githubusercontent.com https://cdnjs.cloudflare.com https://img.youtube.com https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com; " .
                "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; " .
-               "connect-src 'self';";
+               "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net;";
         header("Content-Security-Policy: $csp");
     }
 }

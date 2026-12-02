@@ -148,16 +148,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 const data = await response.json();
                 
                 if (data.success) {
-                    // Descargar PDF
+                    // Descargar PDF. window.open() después de un await suele
+                    // ser bloqueado como popup; un enlace con download no.
                     if (data.download_url) {
-                        window.open(data.download_url, '_blank');
+                        const link = document.createElement('a');
+                        link.href = data.download_url;
+                        link.download = '';
+                        link.target = '_blank';
+                        link.rel = 'noopener';
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
                     }
-                    
-                    // Cerrar modal
+
+                    // Cerrar modal (mismo estado que closeCatalogModal en main.js)
                     const modal = document.getElementById('catalogModal');
                     if (modal) {
+                        modal.classList.remove('active');
                         modal.setAttribute('aria-hidden', 'true');
-                        modal.style.display = 'none';
+                        document.body.style.overflow = '';
                     }
                     
                     catalogForm.reset();

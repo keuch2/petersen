@@ -82,7 +82,7 @@ require_once 'includes/header.php';
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-icon" style="background: #e3f2fd;">
-                    <i class="fas fa-download" style="color: #2196f3;"></i>
+                    <?php echo cms_icon('download', '#2196f3', 28); ?>
                 </div>
                 <div class="stat-content">
                     <div class="stat-value"><?php echo $stats['total_downloads']; ?></div>
@@ -92,7 +92,7 @@ require_once 'includes/header.php';
             
             <div class="stat-card">
                 <div class="stat-icon" style="background: #e8f5e9;">
-                    <i class="fas fa-users" style="color: #4caf50;"></i>
+                    <?php echo cms_icon('envelope', '#4caf50', 28); ?>
                 </div>
                 <div class="stat-content">
                     <div class="stat-value"><?php echo $stats['unique_emails']; ?></div>
@@ -102,7 +102,7 @@ require_once 'includes/header.php';
             
             <div class="stat-card">
                 <div class="stat-icon" style="background: #fff3e0;">
-                    <i class="fas fa-calendar" style="color: #ff9800;"></i>
+                    <?php echo cms_icon('calendar', '#ff9800', 28); ?>
                 </div>
                 <div class="stat-content">
                     <div class="stat-value">
@@ -127,14 +127,14 @@ require_once 'includes/header.php';
             <div class="header-actions">
                 <?php if ($catalogId): ?>
                     <a href="?catalog_id=<?php echo $catalogId; ?>&action=export" class="btn btn-success">
-                        <i class="fas fa-file-csv"></i> Exportar CSV
+                        Exportar CSV
                     </a>
                     <a href="catalogs.php" class="btn btn-secondary">
-                        <i class="fas fa-arrow-left"></i> Volver a Catálogos
+                        Volver a Catálogos
                     </a>
                 <?php else: ?>
                     <a href="catalogs.php" class="btn btn-secondary">
-                        <i class="fas fa-arrow-left"></i> Ir a Catálogos
+                        Ir a Catálogos
                     </a>
                 <?php endif; ?>
             </div>
@@ -142,7 +142,7 @@ require_once 'includes/header.php';
         <div class="card-body">
             <?php if (empty($leads)): ?>
                 <div class="empty-state">
-                    <i class="fas fa-users"></i>
+                    
                     <p>No hay leads registrados</p>
                     <?php if (!$catalogId): ?>
                         <a href="catalogs.php" class="btn btn-primary">Ver Catálogos</a>
@@ -196,15 +196,15 @@ require_once 'includes/header.php';
                                     </td>
                                     <td>
                                         <div class="action-buttons">
-                                            <button type="button" class="btn btn-sm btn-info" onclick="viewLead(<?php echo $lead['id']; ?>)" title="Ver detalles">
-                                                <i class="fas fa-eye"></i>
+                                            <button type="button" class="btn btn-sm btn-secondary" onclick="viewLead(<?php echo $lead['id']; ?>)" title="Ver detalles">
+                                                <?php echo cms_icon('eye'); ?> Ver
                                             </button>
                                             <form method="POST" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este lead?');">
                                                 <input type="hidden" name="csrf_token" value="<?php echo Security::generateCSRFToken(); ?>">
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="lead_id" value="<?php echo $lead['id']; ?>">
                                                 <button type="submit" class="btn btn-sm btn-danger" title="Eliminar">
-                                                    <i class="fas fa-trash"></i>
+                                                    <?php echo cms_icon('trash'); ?> Eliminar
                                                 </button>
                                             </form>
                                         </div>

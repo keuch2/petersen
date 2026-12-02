@@ -53,8 +53,7 @@ $catalogs = $catalogModel->getActive();
                     <?php foreach ($catalogs as $catalog): ?>
                         <a href="#" class="recurso-card" 
                            data-catalog-id="<?php echo $catalog['id']; ?>" 
-                           data-catalog-title="<?php echo htmlspecialchars($catalog['title']); ?>" 
-                           data-catalog-pdf="<?php echo htmlspecialchars($catalog['pdf_path']); ?>">
+                           data-catalog-title="<?php echo htmlspecialchars($catalog['title']); ?>">
                             <?php if ($catalog['cover_image']): ?>
                                 <img src="<?php echo htmlspecialchars($catalog['cover_image']); ?>" 
                                      alt="<?php echo htmlspecialchars($catalog['title']); ?>">
