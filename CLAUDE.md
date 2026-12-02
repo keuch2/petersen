@@ -81,4 +81,5 @@ Excluded from rsync: `logs/`, `deploy.sh`, `DEPLOYMENT.md`, `mockups/`, `www_pet
 - Production config requires: `ENVIRONMENT = 'production'`, `session.cookie_secure = 1`
 - Apache user: `www-data`; required permissions: dirs 755, files 644, DB 600
 - Backups auto-created as `/var/www/backup-YYYYMMDD-HHMMSS.tar.gz` on each deploy
-- Apache logs: `/var/log/apache2/petersen_ssl_error.log`
+- Apache logs: `/var/log/apache2/petersen_ssl_error.log` (ModSecurity blocks also land in `/var/log/apache2/error.log`)
+- ModSecurity (OWASP CRS) is active. Server-only exception in `/etc/apache2/sites-available/petersen-ssl.conf` (not in the repo): `<LocationMatch "^/cms/catalogs">` removes rule 200004 (false positive "unmatched boundary" on binary PDF uploads → 403) and raises `SecRequestBodyLimit` to 50 MB (global is 12.5 MB). Must be recreated if the server is rebuilt. PHP upload limits for `/cms` (40M) live in `cms/.htaccess`.
