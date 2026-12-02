@@ -2152,6 +2152,8 @@ button, input, textarea, select {
     box-shadow: var(--shadow-hover);
     padding: 28px;
     position: relative;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
     transform: translateY(10px);
     transition: var(--transition);
 }
@@ -2203,6 +2205,28 @@ button, input, textarea, select {
     font-size: 13px;
     font-weight: 600;
     color: var(--primary-blue);
+}
+
+.catalog-form-optional {
+    font-weight: 400;
+    color: var(--dark-gray);
+}
+
+/* Empresa y Ciudad lado a lado; apilados en móvil */
+.catalog-form-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+}
+
+.catalog-form-cols input {
+    min-width: 0;
+}
+
+@media (max-width: 767px) {
+    .catalog-form-cols {
+        grid-template-columns: 1fr;
+    }
 }
 
 .catalog-modal-form input {

@@ -67,8 +67,9 @@ try {
         'name' => trim($_POST['name']),
         'email' => trim($_POST['email']),
         'phone' => trim($_POST['phone']),
-        'company' => trim($_POST['company'] ?? ''),
-        'city' => trim($_POST['city'] ?? '')
+        // Opcionales; se recortan al largo de las columnas
+        'company' => mb_substr(trim($_POST['company'] ?? ''), 0, 255),
+        'city' => mb_substr(trim($_POST['city'] ?? ''), 0, 100)
     ];
     
     // Guardar lead en la base de datos

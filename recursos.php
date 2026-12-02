@@ -23,7 +23,7 @@ $catalogs = $catalogModel->getActive();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?php echo @filemtime(__DIR__ . '/assets/css/styles.css'); ?>">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
 </head>
 <body>
@@ -97,6 +97,18 @@ $catalogs = $catalogModel->getActive();
                     <input id="catalogEmail" name="email" type="email" autocomplete="email" required>
                 </div>
 
+                <div class="catalog-form-cols">
+                    <div class="catalog-form-row">
+                        <label for="catalogCompany">Empresa <span class="catalog-form-optional">(opcional)</span></label>
+                        <input id="catalogCompany" name="company" type="text" autocomplete="organization" maxlength="255">
+                    </div>
+
+                    <div class="catalog-form-row">
+                        <label for="catalogCity">Ciudad <span class="catalog-form-optional">(opcional)</span></label>
+                        <input id="catalogCity" name="city" type="text" autocomplete="address-level2" maxlength="100">
+                    </div>
+                </div>
+
                 <button type="submit" class="btn btn-primary catalog-modal-submit" id="catalogDownloadBtn">
                     Descargar PDF
                 </button>
@@ -105,7 +117,7 @@ $catalogs = $catalogModel->getActive();
     </div>
 <?php include 'includes/footer.php'; ?>
 
-<script src="assets/js/main.js"></script>
-<script src="assets/js/forms.js"></script>
+<script src="assets/js/main.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/main.js'); ?>"></script>
+<script src="assets/js/forms.js?v=<?php echo @filemtime(__DIR__ . '/assets/js/forms.js'); ?>"></script>
 </body>
 </html>
