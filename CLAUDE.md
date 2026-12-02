@@ -77,7 +77,7 @@ Excluded from rsync: `logs/`, `deploy.sh`, `DEPLOYMENT.md`, `mockups/`, `www_pet
 
 ## Production Notes
 
-- SSL cert (SSL2BUY commercial) expires **July 2026** — must be renewed manually
+- SSL cert (SSL2BUY commercial) expires **6 February 2027** — must be renewed manually. Renewal = replace 3 files in `/etc/ssl/petersen/` (`www_petersen_com_py.crt`, `www.petersen.com.py.key`, `ca-bundle.crt`), verify key/cert modulus match, `apache2ctl configtest`, then `systemctl reload apache2`
 - Production config requires: `ENVIRONMENT = 'production'`, `session.cookie_secure = 1`
 - Apache user: `www-data`; required permissions: dirs 755, files 644, DB 600
 - Backups auto-created as `/var/www/backup-YYYYMMDD-HHMMSS.tar.gz` on each deploy
